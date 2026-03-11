@@ -4,6 +4,9 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
+import { LoggerMiddleware } from './common/middleware/logger.middleware';
+import { JwtModule } from '@nestjs/jwt';
+import { JwtStrategy } from './auth/jwt.strategy';
 
 @Module({
   imports: [
@@ -20,8 +23,12 @@ import { UserModule } from './user/user.module';
     //   inject: [ConfigService],
     // }),
     UserModule,
+    JwtModule.register({
+      secret: 'sunday-secret-key',
+      signOptions: { expiresIn: '24h' },
+    }),
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [LoggerMiddleware, JwtStrategy],
 })
 export class AppModule {}
