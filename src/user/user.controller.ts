@@ -11,15 +11,12 @@ import {
 import { UserService } from './user.service';
 import type { User } from './user.service';
 import { CreateUserDto } from './dto/create-user.dto';
-import { AuthGuard } from 'src/auth/auth.guard';
 
 @Controller('users')
-@UseGuards(AuthGuard)
 export class UserController {
   constructor(private readonly userSerivce: UserService) {}
 
   @Get()
-  @UseGuards(AuthGuard)
   findAll(): User[] {
     return this.userSerivce.findAll();
   }
